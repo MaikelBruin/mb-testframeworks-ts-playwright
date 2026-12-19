@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: minimal
+  version: '1.0.0'
+paths:
+  /ping:
+    get:
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pong:
+                    type: boolean

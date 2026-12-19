@@ -9,6 +9,10 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "generate": "tsx scripts/generate-clients.ts",
+    "postinstall": "npm run generate",
+    "pretypecheck": "npm run generate",
+    "prelint": "npm run generate",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
