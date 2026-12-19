@@ -18,7 +18,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "playwright test",
-    "test:unit": "playwright test --project=unit"
+    "test:unit": "playwright test --project=unit",
+    "test:api": "playwright test --project=api",
+    "test:petstore": "playwright test --grep @petstore",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:dev-utils": "cross-env EXCLUDE_TAGS= playwright test --grep @dev-utils",
+    "test:tags": "playwright test --grep"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
