@@ -47,12 +47,14 @@ export function resolveEnv(opts: {
   cwd: string;
   processEnv: NodeJS.ProcessEnv;
 }): Record<string, string | undefined> {
-  const testEnv = opts.processEnv.TEST_ENV ?? 'tst';
+  const local = readEnvFile(join(opts.cwd, '.env.local'));
+  // TEST_ENV itself follows the same precedence, so it picks the file to read.
+  const testEnv = opts.processEnv.TEST_ENV ?? local.TEST_ENV ?? 'tst';
   return {
-    TEST_ENV: 'tst',
     ...readEnvFile(join(opts.cwd, envFilePath(testEnv))),
-    ...readEnvFile(join(opts.cwd, '.env.local')),
+    ...local,
     ...opts.processEnv,
+    TEST_ENV: testEnv,
   };
 }
 

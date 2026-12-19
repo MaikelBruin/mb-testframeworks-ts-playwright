@@ -36,7 +36,8 @@ test.describe('pet', { tag: ['@api', '@petstore'] }, () => {
   test('finds a created pet by status', async ({ petstore, trackPet }) => {
     const pet = buildPet({ status: 'pending' });
     trackPet(pet.id);
-    await petstore.POST('/pet', { body: pet });
+    const created = await petstore.POST('/pet', { body: pet });
+    expect(created.response.status).toBe(200);
 
     const { data } = await petstore.GET('/pet/findByStatus', {
       params: { query: { status: 'pending' } },
@@ -49,7 +50,8 @@ test.describe('pet', { tag: ['@api', '@petstore'] }, () => {
     const tag = `mbtf-${randomUUID()}`;
     const pet = buildPet({ tags: [{ id: 1, name: tag }] });
     trackPet(pet.id);
-    await petstore.POST('/pet', { body: pet });
+    const created = await petstore.POST('/pet', { body: pet });
+    expect(created.response.status).toBe(200);
 
     const { data } = await petstore.GET('/pet/findByTags', {
       params: { query: { tags: [tag] } },

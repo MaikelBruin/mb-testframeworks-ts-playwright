@@ -1,3 +1,4 @@
+import { assertAnalyzerReachable } from '../../../src/api/analyzer-health';
 import { config } from '../../../src/config/env';
 import { buildPet } from '../../../src/data/pet-factory';
 import { test, expect } from '../../../src/fixtures';
@@ -12,15 +13,10 @@ import { test, expect } from '../../../src/fixtures';
  */
 test.describe('petstore analyzer', { tag: ['@api', '@petstore-analyzer'] }, () => {
   test.beforeAll(async () => {
-    const { baseUrl, timeoutMs } = config.petstoreAnalyzer;
-    try {
-      await fetch(`${baseUrl}/api/totals/available`, { signal: AbortSignal.timeout(timeoutMs) });
-    } catch {
-      throw new Error(
-        `Petstore Analyzer not reachable at ${baseUrl}. Start it from ` +
-          'mb-demo-applications-petstore-analyzer with `mvn clean install spring-boot:run`.',
-      );
-    }
+    await assertAnalyzerReachable(
+      config.petstoreAnalyzer.baseUrl,
+      config.petstoreAnalyzer.timeoutMs,
+    );
   });
 
   for (const tag of ['dog', 'cat']) {
@@ -57,9 +53,11 @@ test.describe('petstore analyzer', { tag: ['@api', '@petstore-analyzer'] }, () =
     // The analyzer recognises rats by the exact tag name "rat" (or "rats").
     const rat = buildPet({ status: 'available', tags: [{ id: 1, name: 'rat' }] });
     trackPet(rat.id);
-    await petstore.POST('/pet', { body: rat });
+    const created = await petstore.POST('/pet', { body: rat });
+    expect(created.response.status).toBe(200);
 
-    const { data } = await petstoreAnalyzer.GET('/api/available/rats');
-    expect(data?.hasAvailable).toBe(true);
+    await expect
+      .poll(async () => (await petstoreAnalyzer.GET('/api/available/rats')).data?.hasAvailable)
+      .toBe(true);
   });
 });

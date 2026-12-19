@@ -90,6 +90,7 @@ jobs:
       - name: Run tagged tests
         env:
           TAGS: ${{ inputs.tags }}
+          EXCLUDE_TAGS: '' # an explicit tag selection may include normally excluded tags
         run: npx playwright test --grep "$TAGS"
       - name: Upload reports
         if: always()

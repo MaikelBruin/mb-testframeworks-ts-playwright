@@ -61,6 +61,17 @@ test.describe('config', { tag: '@unit' }, () => {
     expect(config.ui.password).toBe('from-process');
   });
 
+  test('TEST_ENV in .env.local selects that environment file', () => {
+    const cwd = makeProject({
+      tst: TST,
+      acc: { ...TST, UI_BASE_URL: 'https://acc.example.com' },
+      local: { TEST_ENV: 'acc' },
+    });
+    const config = loadConfig({ cwd, processEnv: {} });
+    expect(config.testEnv).toBe('acc');
+    expect(config.ui.baseUrl).toBe('https://acc.example.com');
+  });
+
   test('isCI is true when CI is set', () => {
     const cwd = makeProject({ tst: TST });
     expect(loadConfig({ cwd, processEnv: { CI: 'true' } }).isCI).toBe(true);
