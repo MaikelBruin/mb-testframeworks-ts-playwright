@@ -79,11 +79,11 @@ projects), not a port of the Java Cucumber/Spring structure.
 
 ## Approaches considered (for the API clients)
 
-| | Approach | Trade-off |
-|---|---|---|
+|                | Approach                                                                                                   | Trade-off                                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **A (picked)** | `openapi-typescript` (types only) + `openapi-fetch` runtime, connected to Playwright's `APIRequestContext` | Light, type-safe, Node only, mainstream in TS. Calls are path-based (`api.GET('/pet/{petId}', …)`) rather than methods. |
-| B | `openapi-generator` `typescript-fetch` class clients | Closest to Java (`petApi.findPetsByTags()`), but bulky generated code and needs Java. |
-| C | Generate in-repo, no packages | Simplest. |
+| B              | `openapi-generator` `typescript-fetch` class clients                                                       | Closest to Java (`petApi.findPetsByTags()`), but bulky generated code and needs Java.                                   |
+| C              | Generate in-repo, no packages                                                                              | Simplest.                                                                                                               |
 
 The user picked **A**, then decided against npm packages: specs in the repo,
 code generated locally at build time (so effectively A's tooling with C's
@@ -202,7 +202,7 @@ playwright.config.ts
 - Petstore API: find pets by status/tag, create → get → update → delete a pet
   using faker data (unique names/ids, cleaned up afterwards), a negative case
   (404 for unknown id).
-- Analyzer (local only), ported from the Java feature *(Claude's call)*:
+- Analyzer (local only), ported from the Java feature _(Claude's call)_:
   - count of pets tagged `dog`/`cat` from Petstore equals the analyzer's total
     (parameterised over tags);
   - available-pets count matches;
@@ -212,13 +212,13 @@ playwright.config.ts
     other people's rats from the shared public Petstore.
 - UI: login (valid + locked-out user), add to cart, checkout happy path.
 - Unit: the fetch adapter, config loading/validation, data factories.
-- `@dev-utils` *(Claude's call)*: a single "clean up pets created by this
+- `@dev-utils` _(Claude's call)_: a single "clean up pets created by this
   framework" test. It deletes only pets whose name carries the framework's
   prefix (e.g. `mbtf-`), which the data factories always add. The Java
   "delete all pets" scenario is not ported, because it wipes other users'
   data on the public Petstore. Script: `test:dev-utils`.
 
-### Robustness against shared data *(Claude's call)*
+### Robustness against shared data _(Claude's call)_
 
 `npm test` on a fresh clone must be green, not just run. Assertions never
 depend on what other users have in the public Petstore: tests check their own

@@ -1,0 +1,14 @@
+.claude/tasks/
+.superpowers/
+
+node_modules/
+test-results/
+playwright-report/
+reports/
+allure-results/
+allure-report/
+.auth/
+.env.local
+
+# Generated API clients (npm run generate)
+src/api/generated/

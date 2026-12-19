@@ -1,0 +1,11 @@
+node_modules/
+src/api/generated/
+openapi/
+test-results/
+playwright-report/
+reports/
+allure-results/
+allure-report/
+.auth/
+.superpowers/
+package-lock.json

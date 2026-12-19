@@ -38,11 +38,13 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 1: Project scaffold and config loader
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.gitattributes`, `.nvmrc` (`22`), `playwright.config.ts`, `environments/.env.tst`, `environments/.env.acc`, `.env.local.example`, `src/config/env.ts`
 - Modify: `.gitignore`
 - Test: `tests/unit/config.spec.ts`
 
 **Interfaces:**
+
 - Produces:
   ```ts
   // src/config/env.ts
@@ -54,7 +56,10 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
     petstoreAnalyzer: { baseUrl: string; timeoutMs: number };
     ui: { baseUrl: string; username: string; password: string; lockedOutUsername: string };
   }
-  export function resolveEnv(opts: { cwd: string; processEnv: NodeJS.ProcessEnv }): Record<string, string | undefined>;
+  export function resolveEnv(opts: {
+    cwd: string;
+    processEnv: NodeJS.ProcessEnv;
+  }): Record<string, string | undefined>;
   export function loadConfig(opts?: { cwd?: string; processEnv?: NodeJS.ProcessEnv }): Config;
   export const config: Config; // loadConfig() with defaults
   ```
@@ -88,11 +93,13 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 2: Client generation pipeline
 
 **Files:**
+
 - Create: `openapi/petstore.json`, `openapi/petstore-analyzer.yaml`, `scripts/generate-clients.ts`, `src/api/clients.ts`
 - Modify: `package.json` (scripts), `playwright.config.ts` (nothing), `tsconfig.json` if needed
 - Test: `tests/unit/generate-clients.spec.ts`, `tests/unit/fixtures/minimal-spec.yaml`
 
 **Interfaces:**
+
 - Consumes: none.
 - Produces:
   ```ts
@@ -103,10 +110,13 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 
   // src/api/clients.ts
   export type FetchFn = (input: Request) => Promise<Response>;
-  export type PetstoreClient = Client<PetstorePaths>;            // Client from openapi-fetch
+  export type PetstoreClient = Client<PetstorePaths>; // Client from openapi-fetch
   export type PetstoreAnalyzerClient = Client<AnalyzerPaths>;
   export function createPetstoreClient(opts: { baseUrl: string; fetch: FetchFn }): PetstoreClient;
-  export function createPetstoreAnalyzerClient(opts: { baseUrl: string; fetch: FetchFn }): PetstoreAnalyzerClient;
+  export function createPetstoreAnalyzerClient(opts: {
+    baseUrl: string;
+    fetch: FetchFn;
+  }): PetstoreAnalyzerClient;
   export type Pet = PetstoreComponents['schemas']['Pet'];
   export type Tag = PetstoreComponents['schemas']['Tag'];
   export type PetStatus = NonNullable<Pet['status']>;
@@ -139,10 +149,12 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 3: Playwright fetch adapter
 
 **Files:**
+
 - Create: `src/api/playwright-fetch.ts`
 - Test: `tests/unit/playwright-fetch.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `FetchFn` from `src/api/clients.ts`.
 - Produces: `export function createPlaywrightFetch(request: APIRequestContext, opts?: { timeoutMs?: number }): FetchFn;`
 - Behavior: forwards method, URL, headers and body (`await input.arrayBuffer()` → `Buffer`, omitted when empty) to `request.fetch(url, { method, headers, data, timeout, failOnStatusCode: false })`; returns a WHATWG `Response` with status, statusText, headers (`headersArray()`), and body bytes — `null` body for 204/205/304 and for `HEAD`.
@@ -168,11 +180,13 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 4: Petstore API tests, fixtures and test data
 
 **Files:**
+
 - Create: `src/data/pet-factory.ts`, `src/api/petstore-quirks.ts`, `src/fixtures/api-fixtures.ts`, `src/fixtures/index.ts`, `tests/api/petstore/pet.spec.ts`, `tests/api/petstore/cleanup.spec.ts`
 - Modify: `playwright.config.ts`, `package.json` (scripts)
 - Test: `tests/unit/pet-factory.spec.ts`, `tests/unit/petstore-quirks.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `config` (Task 1), `createPetstoreClient`, `createPetstoreAnalyzerClient`, `Pet`, `PetStatus` (Task 2), `createPlaywrightFetch` (Task 3).
 - Produces:
   ```ts
@@ -216,10 +230,12 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 5: Petstore Analyzer tests (local only)
 
 **Files:**
+
 - Create: `tests/api/petstore-analyzer/analyzer.spec.ts`
 - Modify: `package.json` (script `test:analyzer`: `cross-env EXCLUDE_TAGS= playwright test --grep @petstore-analyzer`)
 
 **Interfaces:**
+
 - Consumes: `petstore`, `petstoreAnalyzer`, `trackPet` fixtures, `buildPet`, `normalizePet` (Task 4); analyzer endpoints `GET /api/totals?tag=`, `GET /api/totals/available`, `GET /api/available/rats`.
 
 - [ ] **Step 1: Reachability guard (Review Focus 5):** `test.beforeAll` probes `GET /api/totals/available` with `config.petstoreAnalyzer.timeoutMs` (5000); on network error or timeout throw `Petstore Analyzer not reachable at ${baseUrl}. Start it from mb-demo-applications-petstore-analyzer with \`mvn clean install spring-boot:run\`.`
@@ -238,20 +254,47 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 6: UI tests with page objects
 
 **Files:**
+
 - Create: `src/pages/login-page.ts`, `src/pages/inventory-page.ts`, `src/pages/cart-page.ts`, `src/pages/checkout-page.ts`, `src/fixtures/ui-fixtures.ts`, `src/data/customer-factory.ts`, `tests/ui/auth.setup.ts`, `tests/ui/login.spec.ts`, `tests/ui/checkout.spec.ts`
 - Modify: `src/fixtures/index.ts` (merge `uiTest`), `playwright.config.ts`, `package.json` (`test:ui`: `playwright test --project=ui-chromium`)
 - Test: `tests/unit/customer-factory.spec.ts`
 
 **Interfaces:**
+
 - Produces:
   ```ts
-  class LoginPage { constructor(page: Page); goto(): Promise<void>; login(username: string, password: string): Promise<void>; readonly error: Locator }
-  class InventoryPage { constructor(page: Page); goto(): Promise<void>; addToCart(productName: string): Promise<void>; openCart(): Promise<void>; readonly cartBadge: Locator }
-  class CartPage { constructor(page: Page); checkout(): Promise<void>; readonly items: Locator }
-  class CheckoutPage { constructor(page: Page); fillInformation(c: Customer): Promise<void>; finish(): Promise<void>; readonly completeHeader: Locator }
+  class LoginPage {
+    constructor(page: Page);
+    goto(): Promise<void>;
+    login(username: string, password: string): Promise<void>;
+    readonly error: Locator;
+  }
+  class InventoryPage {
+    constructor(page: Page);
+    goto(): Promise<void>;
+    addToCart(productName: string): Promise<void>;
+    openCart(): Promise<void>;
+    readonly cartBadge: Locator;
+  }
+  class CartPage {
+    constructor(page: Page);
+    checkout(): Promise<void>;
+    readonly items: Locator;
+  }
+  class CheckoutPage {
+    constructor(page: Page);
+    fillInformation(c: Customer): Promise<void>;
+    finish(): Promise<void>;
+    readonly completeHeader: Locator;
+  }
   type Customer = { firstName: string; lastName: string; postalCode: string };
   export function buildCustomer(overrides?: Partial<Customer>): Customer;
-  type UiFixtures = { loginPage: LoginPage; inventoryPage: InventoryPage; cartPage: CartPage; checkoutPage: CheckoutPage };
+  type UiFixtures = {
+    loginPage: LoginPage;
+    inventoryPage: InventoryPage;
+    cartPage: CartPage;
+    checkoutPage: CheckoutPage;
+  };
   ```
 - Sauce Demo `data-test` ids: `username`, `password`, `login-button`, `error`, `shopping-cart-badge`, `shopping-cart-link`, `checkout`, `firstName`, `lastName`, `postalCode`, `continue`, `finish`, `complete-header`, `inventory-item`, `inventory-item-name`. Inventory path `/inventory.html`.
 - Config: `use.testIdAttribute: 'data-test'`, `screenshot: 'only-on-failure'`, `video: 'retain-on-failure'`, `trace: 'retain-on-failure'`. Projects: `{ name: 'setup', testDir: 'tests/ui', testMatch: /.*\.setup\.ts/ }`, `{ name: 'ui-chromium', testDir: 'tests/ui', testIgnore: /.*\.setup\.ts/, dependencies: ['setup'], use: { ...devices['Desktop Chrome'], baseURL: config.ui.baseUrl, storageState: '.auth/standard-user.json' } }`. Other browsers: not added (README says how).
@@ -276,10 +319,12 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 7: Reporting and CI
 
 **Files:**
+
 - Create: `.github/workflows/tests.yml`
 - Modify: `playwright.config.ts`, `package.json`
 
 **Interfaces:**
+
 - Reporters: `[['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'reports/junit.xml' }], ['allure-playwright', { resultsDir: 'allure-results' }]]`; `retries: process.env.CI ? 2 : 0`; `forbidOnly: !!process.env.CI`.
 - Scripts: `report` (`playwright show-report`), `report:allure` (generate `allure-results` → `allure-report` and open it with the npm `allure` CLI; check the CLI's current commands).
 
@@ -302,6 +347,7 @@ Also note: `--grep @petstore` matches `@petstore-analyzer` titles too; it only s
 ### Task 8: Documentation
 
 **Files:**
+
 - Create: `CLAUDE.md`
 - Modify: `README.md`
 

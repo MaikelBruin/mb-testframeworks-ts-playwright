@@ -1,0 +1,39 @@
+{
+  "name": "mb-testframeworks-ts-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript test automation framework with generated, typed OpenAPI clients",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "test:unit": "playwright test --project=unit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@faker-js/faker": "^9.9.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "allure": "^3.22.1",
+    "allure-playwright": "^3.16.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "openapi-fetch": "^0.17.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.76.0",
+    "zod": "^4.6.7"
+  }
+}
