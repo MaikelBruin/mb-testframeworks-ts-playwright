@@ -7,8 +7,6 @@ import { loadConfig } from '../../src/config/env';
 const TST = {
   PETSTORE_BASE_URL: 'https://petstore3.swagger.io/api/v3',
   PETSTORE_TIMEOUT_MS: '20000',
-  PETSTORE_ANALYZER_BASE_URL: 'http://localhost:8080',
-  PETSTORE_ANALYZER_TIMEOUT_MS: '5000',
   UI_BASE_URL: 'https://www.saucedemo.com',
   UI_USERNAME: 'standard_user',
   UI_PASSWORD: 'secret_sauce',

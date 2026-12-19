@@ -20,11 +20,10 @@
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
     "test:api": "playwright test --project=api",
-    "test:petstore": "playwright test --grep \"@petstore(?!-)\"",
+    "test:petstore": "playwright test --grep @petstore",
     "test:smoke": "playwright test --grep @smoke",
     "test:dev-utils": "cross-env EXCLUDE_TAGS= playwright test --grep @dev-utils",
     "test:tags": "cross-env EXCLUDE_TAGS= playwright test --grep",
-    "test:analyzer": "cross-env EXCLUDE_TAGS= playwright test --grep @petstore-analyzer",
     "test:ui": "playwright test --project=ui-chromium",
     "report": "playwright show-report",
     "report:allure": "allure generate allure-results -o allure-report --clean --open"

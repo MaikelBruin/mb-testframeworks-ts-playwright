@@ -10,5 +10,5 @@ Playwright Test + TypeScript framework. See README.md for layout and scripts.
 - Never assert on other users' data in the public Petstore. No global counts, no fixed ids.
 - Petstore `DELETE` returns plain text: pass `parseAs: 'text'`.
 - Locators: `getByRole` / `getByTestId` (`data-test` attribute). Page objects live in `src/pages/` and are fixtures.
-- Tag every test: `@api` or `@ui` or `@unit`, plus the system (`@petstore`, `@petstore-analyzer`) and `@smoke` where it fits.
+- Tag every test: `@api` or `@ui` or `@unit`, plus the system (e.g. `@petstore`) and `@smoke` where it fits.
 - Before committing, run `npm run typecheck && npm run lint && npm run format:check && npm test`.

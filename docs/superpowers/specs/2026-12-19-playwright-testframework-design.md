@@ -3,6 +3,12 @@
 Date: 2026-12-19
 Status: approved
 
+> **Amendment (2026-12-19):** the Petstore Analyzer was removed afterwards at the
+> user's request. It was a demo dependency and has no place in a ready-to-use
+> framework. Its spec, client, fixture, tests, settings, `@petstore-analyzer`
+> tag and `test:analyzer` script are gone. Petstore (API) and Sauce Demo (UI)
+> remain the sample systems. Analyzer mentions below are historical.
+
 ## Intent and why
 
 A ready-to-start TypeScript test automation framework on Playwright Test, the

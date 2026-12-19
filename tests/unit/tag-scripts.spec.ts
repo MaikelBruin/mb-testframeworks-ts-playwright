@@ -10,10 +10,14 @@ function listTests(script: string, args: string[] = [], env: Record<string, stri
 }
 
 test.describe('tag scripts', { tag: '@unit' }, () => {
-  test('test:petstore never selects analyzer tests', () => {
-    const listed = listTests('test:petstore', [], { EXCLUDE_TAGS: '' });
+  test('test:petstore selects only Petstore tests', () => {
+    const listed = listTests('test:petstore');
     expect(listed).toContain('petstore/pet.spec.ts');
-    expect(listed).not.toContain('analyzer.spec.ts');
+    expect(listed).not.toContain('tests/ui/');
+  });
+
+  test('npm test skips dev-utils tests by default', () => {
+    expect(listTests('test')).not.toContain('deletes pets created by this framework');
   });
 
   test('test:tags can select tags that are excluded by default', () => {

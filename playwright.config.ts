@@ -3,10 +3,10 @@ import { config } from './src/config/env';
 import { STORAGE_STATE } from './src/config/paths';
 
 /**
- * Tags excluded unless asked for: analyzer tests need a local service and
- * dev-utils tests are maintenance jobs. Override with EXCLUDE_TAGS (empty = none).
+ * Tags excluded unless asked for: dev-utils tests are maintenance jobs, not
+ * regression tests. Override with EXCLUDE_TAGS (empty = none).
  */
-const excludeTags = process.env.EXCLUDE_TAGS ?? '@petstore-analyzer|@dev-utils';
+const excludeTags = process.env.EXCLUDE_TAGS ?? '@dev-utils';
 
 export default defineConfig({
   forbidOnly: config.isCI,

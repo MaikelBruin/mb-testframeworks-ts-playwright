@@ -31,11 +31,10 @@ No secrets, local services or Java needed.
 
 ## Systems under test
 
-| System                                                                                     | Used for                | Where                               |
-| ------------------------------------------------------------------------------------------ | ----------------------- | ----------------------------------- |
-| [Swagger Petstore v3](https://petstore3.swagger.io)                                        | API tests               | public                              |
-| [Petstore Analyzer](https://github.com/MaikelBruin/mb-demo-applications-petstore-analyzer) | API tests (integration) | local only, `http://localhost:8080` |
-| [Sauce Demo](https://www.saucedemo.com)                                                    | UI tests                | public practice shop                |
+| System                                              | Used for  | Where                |
+| --------------------------------------------------- | --------- | -------------------- |
+| [Swagger Petstore v3](https://petstore3.swagger.io) | API tests | public               |
+| [Sauce Demo](https://www.saucedemo.com)             | UI tests  | public practice shop |
 
 The public Petstore is shared with everyone. Tests only check data they created
 themselves. Created pets have names starting with `mbtf-`, and the tests delete
@@ -99,28 +98,20 @@ The generated code is never committed or edited. It's rebuilt on `npm ci`,
 
 ## Running tests
 
-| Script                               | Runs                                                    |
-| ------------------------------------ | ------------------------------------------------------- |
-| `npm test`                           | everything except `@petstore-analyzer` and `@dev-utils` |
-| `npm run test:unit`                  | framework unit tests                                    |
-| `npm run test:api`                   | API tests                                               |
-| `npm run test:ui`                    | UI tests in Chromium                                    |
-| `npm run test:petstore`              | `@petstore` tests                                       |
-| `npm run test:smoke`                 | `@smoke` tests                                          |
-| `npm run test:analyzer`              | `@petstore-analyzer` tests (needs the analyzer)         |
-| `npm run test:dev-utils`             | maintenance: deletes leftover `mbtf-` pets              |
-| `npm run test:tags -- "@ui\|@smoke"` | any tag expression                                      |
+| Script                               | Runs                                       |
+| ------------------------------------ | ------------------------------------------ |
+| `npm test`                           | everything except `@dev-utils`             |
+| `npm run test:unit`                  | framework unit tests                       |
+| `npm run test:api`                   | API tests                                  |
+| `npm run test:ui`                    | UI tests in Chromium                       |
+| `npm run test:petstore`              | `@petstore` tests                          |
+| `npm run test:smoke`                 | `@smoke` tests                             |
+| `npm run test:dev-utils`             | maintenance: deletes leftover `mbtf-` pets |
+| `npm run test:tags -- "@ui\|@smoke"` | any tag expression                         |
 
-Tags: `@api`, `@ui`, `@petstore`, `@petstore-analyzer`, `@smoke`, `@dev-utils`, `@unit`.
-`EXCLUDE_TAGS` controls what is skipped by default (`@petstore-analyzer|@dev-utils`).
+Tags: `@api`, `@ui`, `@petstore`, `@smoke`, `@dev-utils`, `@unit`.
+`EXCLUDE_TAGS` controls what is skipped by default (`@dev-utils`).
 Set it to an empty value to skip nothing.
-
-### Petstore Analyzer tests
-
-Start the analyzer from
-[mb-demo-applications-petstore-analyzer](https://github.com/MaikelBruin/mb-demo-applications-petstore-analyzer)
-with `mvn clean install spring-boot:run`, then run `npm run test:analyzer`. If
-it isn't running, the tests stop at once with a message saying so.
 
 ### Other browsers
 

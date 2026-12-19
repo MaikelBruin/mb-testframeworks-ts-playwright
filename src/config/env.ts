@@ -9,7 +9,6 @@ export interface Config {
   testEnv: TestEnv;
   isCI: boolean;
   petstore: { baseUrl: string; timeoutMs: number };
-  petstoreAnalyzer: { baseUrl: string; timeoutMs: number };
   ui: { baseUrl: string; username: string; password: string; lockedOutUsername: string };
 }
 
@@ -23,8 +22,6 @@ const schema = z.object({
   TEST_ENV: z.enum(TEST_ENVS),
   PETSTORE_BASE_URL: url,
   PETSTORE_TIMEOUT_MS: timeout,
-  PETSTORE_ANALYZER_BASE_URL: url,
-  PETSTORE_ANALYZER_TIMEOUT_MS: timeout,
   UI_BASE_URL: url,
   UI_USERNAME: text,
   UI_PASSWORD: text,
@@ -81,10 +78,6 @@ export function loadConfig(opts: { cwd?: string; processEnv?: NodeJS.ProcessEnv 
     testEnv: v.TEST_ENV,
     isCI: Boolean(processEnv.CI),
     petstore: { baseUrl: v.PETSTORE_BASE_URL, timeoutMs: v.PETSTORE_TIMEOUT_MS },
-    petstoreAnalyzer: {
-      baseUrl: v.PETSTORE_ANALYZER_BASE_URL,
-      timeoutMs: v.PETSTORE_ANALYZER_TIMEOUT_MS,
-    },
     ui: {
       baseUrl: v.UI_BASE_URL,
       username: v.UI_USERNAME,
