@@ -37,7 +37,7 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
-  await new Promise((done) => server.close(done));
+  await new Promise<void>((done) => server.close(() => done()));
 });
 
 test.describe('createPlaywrightFetch', { tag: '@unit' }, () => {
@@ -80,8 +80,12 @@ test.describe('createPlaywrightFetch', { tag: '@unit' }, () => {
   });
 
   test('works with openapi-fetch end to end', async ({ request }) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const client = createClient<any>({ baseUrl, fetch: createPlaywrightFetch(request) });
+    type Paths = {
+      '/json': {
+        get: { responses: { 200: { content: { 'application/json': { ok: boolean } } } } };
+      };
+    };
+    const client = createClient<Paths>({ baseUrl, fetch: createPlaywrightFetch(request) });
     const { data } = await client.GET('/json');
     expect(data).toEqual({ ok: true });
   });

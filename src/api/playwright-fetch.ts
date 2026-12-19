@@ -26,7 +26,7 @@ export function createPlaywrightFetch(
     const headers = new Headers();
     for (const { name, value } of response.headersArray()) headers.append(name, value);
 
-    return new Response(hasNoBody ? null : await response.body(), {
+    return new Response(hasNoBody ? null : new Uint8Array(await response.body()), {
       status: response.status(),
       statusText: response.statusText(),
       headers,
