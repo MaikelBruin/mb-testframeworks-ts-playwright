@@ -23,7 +23,8 @@
     "test:petstore": "playwright test --grep @petstore",
     "test:smoke": "playwright test --grep @smoke",
     "test:dev-utils": "cross-env EXCLUDE_TAGS= playwright test --grep @dev-utils",
-    "test:tags": "playwright test --grep"
+    "test:tags": "playwright test --grep",
+    "test:analyzer": "cross-env EXCLUDE_TAGS= playwright test --grep @petstore-analyzer"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
