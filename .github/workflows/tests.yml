@@ -1,0 +1,102 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Optional tag expression to run, e.g. "@smoke" or "@petstore|@ui"'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+
+  test:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: unit
+            command: npm run test:unit
+            browsers: false
+          - suite: api
+            command: npm run test:api
+            browsers: false
+          - suite: ui
+            command: npm run test:ui
+            browsers: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - if: matrix.browsers
+        run: npx playwright install --with-deps chromium
+      - run: ${{ matrix.command }}
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.suite }}
+          path: |
+            playwright-report/
+            allure-results/
+          retention-days: 14
+      - name: Publish test results
+        if: always() && github.event.pull_request.head.repo.fork != true
+        uses: dorny/test-reporter@v2
+        with:
+          name: Test results (${{ matrix.suite }})
+          path: reports/junit.xml
+          reporter: java-junit
+
+  custom:
+    if: github.event_name == 'workflow_dispatch' && inputs.tags != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run tagged tests
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: npx playwright test --grep "$TAGS"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-custom
+          path: |
+            playwright-report/
+            allure-results/
+          retention-days: 14
